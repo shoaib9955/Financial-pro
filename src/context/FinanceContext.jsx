@@ -11,6 +11,7 @@ const initialState = {
   },
   role: "viewer",
   darkMode: false,
+  notification: null,
 };
 
 const actionTypes = {
@@ -53,6 +54,10 @@ function financeReducer(state, action) {
       return { ...state, darkMode: action.payload };
     case actionTypes.TOGGLE_DARK_MODE:
       return { ...state, darkMode: !state.darkMode };
+    case actionTypes.SET_NOTIFICATION:
+      return { ...state, notification: action.payload };
+    case actionTypes.CLEAR_NOTIFICATION:
+      return { ...state, notification: null };
     default:
       return state;
   }
@@ -145,10 +150,21 @@ export function FinanceProvider({ children }) {
 
   const setRole = (role) => {
     dispatch({ type: actionTypes.SET_ROLE, payload: role });
+    dispatch({
+      type: actionTypes.SET_NOTIFICATION,
+      payload: {
+        message: `Switched to ${role === "admin" ? "Admin" : "Viewer"} mode`,
+        type: "info",
+      },
+    });
   };
 
   const toggleDarkMode = () => {
     dispatch({ type: actionTypes.TOGGLE_DARK_MODE });
+  };
+
+  const clearNotification = () => {
+    dispatch({ type: actionTypes.CLEAR_NOTIFICATION });
   };
 
   const filteredTransactions = state.transactions
@@ -197,6 +213,7 @@ export function FinanceProvider({ children }) {
     setFilters,
     setRole,
     toggleDarkMode,
+    clearNotification,
   };
 
   return (

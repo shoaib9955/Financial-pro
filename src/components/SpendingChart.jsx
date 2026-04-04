@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useState, useEffect } from "react";
 import {
   PieChart,
   Pie,
@@ -23,6 +23,16 @@ const COLORS = [
 
 export const SpendingChart = memo(function SpendingChart() {
   const { transactions } = useFinance();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const expensesByCategory = transactions
     .filter((t) => t.type === "expense")
@@ -46,19 +56,19 @@ export const SpendingChart = memo(function SpendingChart() {
   }
 
   return (
-    <Card className="min-h-[400px] lg:min-h-[320px]">
+    <Card className="min-h-[350px] lg:min-h-[320px]">
       <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
         Spending by Category
       </h3>
-      <div className="h-[300px] lg:h-[240px]">
+      <div className="h-[250px] lg:h-[240px]">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={data}
-              cx="40%"
+              cx={isMobile ? "50%" : "40%"}
               cy="50%"
-              innerRadius={50}
-              outerRadius={80}
+              innerRadius={isMobile ? 40 : 50}
+              outerRadius={isMobile ? 60 : 80}
               paddingAngle={2}
               dataKey="value"
             >
@@ -78,11 +88,12 @@ export const SpendingChart = memo(function SpendingChart() {
               }}
             />
             <Legend
-              layout="vertical"
-              verticalAlign="middle"
-              align="right"
+              layout={isMobile ? "horizontal" : "vertical"}
+              verticalAlign={isMobile ? "bottom" : "middle"}
+              align={isMobile ? "center" : "right"}
               wrapperStyle={{
-                paddingLeft: "20px",
+                paddingTop: isMobile ? "20px" : "0",
+                paddingLeft: isMobile ? "0" : "20px",
                 fontSize: "12px",
               }}
             />

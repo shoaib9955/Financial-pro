@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { FinanceProvider } from "./context/FinanceContext";
+import { useFinance } from "./hooks/useFinance";
 import { Dashboard } from "./pages/Dashboard";
 import { Transactions } from "./pages/Transactions";
 import { InsightsPage } from "./pages/InsightsPage";
 import { Header } from "./components/Header";
 import { Sidebar } from "./components/Sidebar";
-import "./App.css";
+import { Toast } from "./components/Toast";
 
 function AppContent() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { notification, clearNotification } = useFinance();
 
   const pages = {
     dashboard: <Dashboard />,
@@ -39,6 +41,13 @@ function AppContent() {
           </main>
         </div>
       </div>
+      {notification && (
+        <Toast
+          message={notification.message}
+          type={notification.type}
+          onClose={clearNotification}
+        />
+      )}
     </div>
   );
 }

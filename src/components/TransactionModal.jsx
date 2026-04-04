@@ -59,7 +59,10 @@ export function TransactionModal({ isOpen, onClose, transaction, onSubmit }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validateForm()) {
-      onSubmit(formData);
+      onSubmit({
+        ...formData,
+        amount: parseFloat(formData.amount),
+      });
       onClose();
     }
   };
@@ -223,7 +226,7 @@ export function TransactionModal({ isOpen, onClose, transaction, onSubmit }) {
             </button>
             <button
               type="submit"
-              className="flex-1 px-4 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl shadow-md hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+              className="flex-1 px-4 py-3 bg-linear-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl shadow-md hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
             >
               {transaction ? "Update" : "Add"} Transaction
             </button>

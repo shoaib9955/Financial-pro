@@ -8,8 +8,15 @@ import { Edit2, Trash2 } from "lucide-react";
 import { TransactionModal } from "./TransactionModal";
 
 export function TransactionList() {
-  const { filteredTransactions, filters, setFilters, deleteTransaction, role } =
-    useFinance();
+  const {
+    filteredTransactions,
+    filters,
+    setFilters,
+    deleteTransaction,
+    updateTransaction,
+    addTransaction,
+    role,
+  } = useFinance();
   const [editingTransaction, setEditingTransaction] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -19,6 +26,14 @@ export function TransactionList() {
   };
 
   const getSortValue = () => `${filters.sortBy}-${filters.sortOrder}`;
+
+  const handleSubmit = (formData) => {
+    if (editingTransaction) {
+      updateTransaction({ ...formData, id: editingTransaction.id });
+    } else {
+      addTransaction(formData);
+    }
+  };
 
   return (
     <Card className="mt-6">
@@ -65,7 +80,7 @@ export function TransactionList() {
           <div className="hidden md:block bg-white dark:bg-gray-800 rounded-xl border border-gray-200/50 dark:border-gray-700/50 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gradient-to-r from-gray-50 to-gray-100/50 dark:from-gray-800 dark:to-gray-700/50">
+                <thead className="bg-linear-to-r from-gray-50 to-gray-100/50 dark:from-gray-800 dark:to-gray-700/50">
                   <tr>
                     <th className="text-left py-4 px-6 text-sm font-semibold text-gray-700 dark:text-gray-300 tracking-wide">
                       Date
@@ -93,7 +108,7 @@ export function TransactionList() {
                   {filteredTransactions.map((t) => (
                     <tr
                       key={t.id}
-                      className="border-b border-gray-100 dark:border-gray-700/50 hover:bg-gradient-to-r hover:from-blue-50/30 hover:to-purple-50/30 dark:hover:from-blue-900/10 dark:hover:to-purple-900/10 transition-all duration-200 group"
+                      className="border-b border-gray-100 dark:border-gray-700/50 hover:bg-linear-to-r hover:from-blue-50/30 hover:to-purple-50/30 dark:hover:from-blue-900/10 dark:hover:to-purple-900/10 transition-all duration-200 group"
                     >
                       <td className="py-4 px-6 text-sm text-gray-900 dark:text-gray-100 font-medium">
                         {new Date(t.date).toLocaleDateString("en-US", {
@@ -249,6 +264,7 @@ export function TransactionList() {
           setEditingTransaction(null);
         }}
         transaction={editingTransaction}
+        onSubmit={handleSubmit}
       />
     </Card>
   );
